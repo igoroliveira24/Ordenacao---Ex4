@@ -1,0 +1,58 @@
+public class MergeSort {
+    public static void sort(int[] vetor) {
+        mergeSort(vetor, 0, vetor.length - 1);
+    }
+
+    // Função recursiva
+    private static void mergeSort(int[] vetor, int inicio, int fim) {
+        if (inicio < fim) {
+            int meio = (inicio + fim) / 2;
+
+            // divide em duas partes
+            mergeSort(vetor, inicio, meio);
+            mergeSort(vetor, meio + 1, fim);
+
+            // combina as duas partes
+            merge(vetor, inicio, meio, fim);
+        }
+    }
+
+    // Função de merge
+    private static void merge(int[] vetor, int inicio, int meio, int fim) {
+        int n1 = meio - inicio + 1;
+        int n2 = fim - meio;
+
+        // vetores auxiliares
+        int[] esquerda = new int[n1];
+        int[] direita = new int[n2];
+
+        // copia dados
+        for (int i = 0; i < n1; i++) esquerda[i] = vetor[inicio + i];
+        for (int j = 0; j < n2; j++) direita[j] = vetor[meio + 1 + j];
+
+        // índices
+        int i = 0, j = 0, k = inicio;
+
+        while (i < n1 && j < n2) {
+            if (esquerda[i] <= direita[j]) {
+                vetor[k] = esquerda[i];
+                i++;
+            } else {
+                vetor[k] = direita[j];
+                j++;
+            }
+            k++;
+        }
+
+        while (i < n1) {
+            vetor[k] = esquerda[i];
+            i++;
+            k++;
+        }
+        while (j < n2) {
+            vetor[k] = direita[j];
+            j++;
+            k++;
+        }
+    }
+}
